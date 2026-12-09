@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las revoluciones industriales</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--a:#ff8a3d;--b:#ffd08a;--g1:#1a0f0a;--g2:#3a1d10;--d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:#0b0d14;color:#fff;font:400 17px/1.55 "DM Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:20px;padding:18px 6vw}
+.top b{font:800 15px var(--d);letter-spacing:.02em;white-space:nowrap}
+.bar{flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+#prog{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .8s cubic-bezier(.2,.8,.2,1),background .8s}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:88px 6vw 100px;display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;background:radial-gradient(70% 90% at 80% 40%,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),linear-gradient(135deg,var(--g1),var(--g2));opacity:0;visibility:hidden;transform:translateX(9%) scale(.97);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s,visibility 0s .9s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s;z-index:2}
+.slide.past{transform:translateX(-9%) scale(.97)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;mix-blend-mode:luminosity;pointer-events:none}
+.photo.ok{opacity:.26}
+.slide>*:not(.photo){position:relative}
+.rise{opacity:0}
+.active .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.1s + .3s)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--a);color:#111;font-weight:700;font-size:14px}
+.years{display:flex;align-items:center;gap:16px;margin:14px 0 4px;font:800 clamp(2.6rem,6.5vw,5.6rem)/1 var(--d);background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash{width:clamp(28px,5vw,70px);height:6px;border-radius:4px;background:var(--a)}
+h2{font:800 clamp(1.5rem,3vw,2.5rem)/1.12 var(--d);margin-bottom:12px}
+.lead{max-width:36em;color:#dfe3ea;margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{padding:9px 20px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:500;transition:.25s}
+.tabs button:hover{background:rgba(255,255,255,.2)}
+.tabs button.on{background:var(--a);color:#111;border-color:var(--a);font-weight:700}
+.panels{min-height:190px}
+.panel{display:none}.panel.on{display:block;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.cards small{display:block;color:var(--b);font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:15px;transition:.25s}
+.chips button:hover{transform:translateY(-3px);border-color:var(--a)}
+.chips button.on{background:var(--b);color:#111;font-weight:700}
+.chips em{font-style:normal;opacity:.7;margin-left:6px;font-size:13px}
+.info{padding:14px 18px;border-left:4px solid var(--a);background:rgba(0,0,0,.28);border-radius:0 14px 14px 0;min-height:64px}
+.panel ul{list-style:none;display:grid;gap:10px}
+.panel li{padding:12px 16px 12px 44px;border-radius:14px;background:rgba(255,255,255,.09);position:relative}
+.panel li::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 30%,transparent)}
+.art svg{width:100%;max-height:68vh;filter:drop-shadow(0 20px 50px color-mix(in srgb,var(--a) 45%,transparent))}
+.art{padding:4%;border-radius:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+
+/* portada */
+.cover{--a:#ff8a3d;--b:#5cc8ff;--g1:#0b0d14;--g2:#1b1440;grid-template-columns:1fr;text-align:center;justify-items:center;align-content:center}
+.cover h1{font:800 clamp(2.4rem,7.5vw,6.2rem)/1.02 var(--d);max-width:13em;background:linear-gradient(100deg,#ffd08a,#ff8a3d,#ff4fd8,#5cc8ff,#ffd08a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:-250% 0}}
+.cover p{max-width:34em;color:#d6dbe5;margin:18px 0 26px;font-size:1.15rem}
+.go{padding:15px 34px;border-radius:99px;font-weight:700;font-size:18px;background:linear-gradient(90deg,#ff8a3d,#ff4fd8);box-shadow:0 10px 40px rgba(255,79,216,.4);transition:.25s}
+.go:hover{transform:translateY(-3px) scale(1.04)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px;width:min(960px,100%)}
+.tl button{padding:18px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);text-align:left;transition:.3s;border-top:5px solid var(--c)}
+.tl button:hover{transform:translateY(-8px);background:rgba(255,255,255,.15)}
+.tl b{display:block;font:800 1.9rem var(--d);color:var(--c)}
+.tl span{font-size:14px;color:#d0d6e2}
+.orb{position:absolute!important;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 12s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(60px,-50px)}}
+
+/* comparativa */
+.cmp{--a:#7dff6b;--b:#5cc8ff;--g1:#0b0d14;--g2:#10213a;grid-template-columns:1fr;align-content:center}
+.cmp h2{font-size:clamp(1.8rem,4vw,3rem)}
+.pick{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.pick button{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-weight:700}
+.pick button.on{background:var(--c);color:#111}
+.tw{overflow-x:auto;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+table{width:100%;min-width:700px;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);transition:.3s}
+th{color:#aab3c4;font-weight:500;width:17%}thead th{color:#fff;font:800 1rem var(--d)}
+td.hl,thead th.hl{background:color-mix(in srgb,var(--hc) 30%,transparent);color:#fff}
+tr:last-child>*{border-bottom:0}
+.again{margin-top:20px;padding:12px 26px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-weight:700}
+
+/* controles */
+.ctrl{position:fixed;inset:auto 0 22px 0;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px}
+.ctrl>button{width:52px;height:52px;border-radius:50%;font-size:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:.25s}
+.ctrl>button:hover:not(:disabled){background:var(--a);color:#111;transform:scale(1.1)}
+.ctrl>button:disabled{opacity:.3;cursor:default}
+#dots{display:flex;gap:10px}
+#dots button{width:12px;height:12px;border-radius:99px;background:rgba(255,255,255,.35);transition:.4s}
+#dots button.on{width:38px;background:var(--a)}
+
+/* escenas */
+.spin{animation:spin 9s linear infinite}.spin.rev{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{animation:puff 3.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes puff{0%{transform:translateY(0) scale(.5);opacity:.75}100%{transform:translateY(-100px) scale(1.7);opacity:0}}
+.belt{animation:belt 6s linear infinite}
+@keyframes belt{from{transform:translateX(-90px)}to{transform:translateX(440px)}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate;transform-origin:200px 130px}
+@keyframes glow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+.flick{animation:flick 1.8s steps(1) infinite}
+@keyframes flick{0%,60%{opacity:1}65%,75%{opacity:.15}80%,100%{opacity:1}}
+.trace{stroke-dasharray:7 11;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-72}}
+.arm1{animation:arm1 4s ease-in-out infinite alternate;transform-origin:150px 290px}
+.arm2{animation:arm2 3s ease-in-out infinite alternate;transform-origin:150px 190px}
+@keyframes arm1{from{transform:rotate(-20deg)}to{transform:rotate(24deg)}}
+@keyframes arm2{from{transform:rotate(30deg)}to{transform:rotate(-34deg)}}
+.node{animation:node 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes node{50%{transform:scale(1.7);opacity:.6}}
+
+@media (max-width:860px){
+  .slide{grid-template-columns:1fr;overflow-y:auto;padding:72px 22px 100px;align-content:start;gap:22px}
+  .art{order:-1;max-width:240px;margin:0 auto}.panels{min-height:0}
+  .tl{grid-template-columns:1fr 1fr}.top b{display:none}.cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+
+/* Extensión interactiva */
+.extra{--a:#65d9ff;--b:#a7f3d0;--g1:#071521;--g2:#102c3d;grid-template-columns:1fr;align-content:center}
+.extra h2{font-size:clamp(1.8rem,4vw,3rem)}
+.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.extra-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.15);min-height:120px}
+.extra-card b{display:block;color:var(--b);font:800 1.1rem var(--d);margin-bottom:7px}
+.extra-card p{color:#e1e8f0;font-size:.94rem}
+.timeline{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.timeline button,.filter button{padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-weight:700}
+.timeline button.on,.filter button.on{background:var(--a);color:#07111a}
+.detail{padding:18px 20px;border-radius:18px;background:rgba(0,0,0,.3);border-left:4px solid var(--a);min-height:90px}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{padding:17px;border-radius:18px;background:rgba(255,255,255,.08);text-align:center}
+.stat strong{display:block;font:800 clamp(1.8rem,4vw,3rem) var(--d);color:var(--b)}
+.stat span{font-size:.85rem;color:#d8e1eb}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.gallery figure{overflow:hidden;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.gallery img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{padding:10px 12px;font-size:.88rem;color:#e6edf5}
+.gallery a{color:var(--b);text-decoration:none}
+.compare-bars{display:grid;gap:14px;margin-top:20px}
+.barline{display:grid;grid-template-columns:120px 1fr 55px;gap:12px;align-items:center}
+.track{height:14px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.fill{height:100%;width:var(--w);background:linear-gradient(90deg,var(--a),var(--b));border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1s}
+.active .fill{transform:scaleX(1)}
+details{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;margin:9px 0}
+summary{cursor:pointer;font-weight:700;color:var(--b)}
+.sources{display:grid;gap:9px;margin-top:14px}
+.sources a{color:#bfeaff;overflow-wrap:anywhere}
+@media(max-width:860px){.extra{overflow-y:auto}.extra-grid,.gallery{grid-template-columns:1fr 1fr}.statrow{grid-template-columns:1fr 1fr}.barline{grid-template-columns:90px 1fr 45px}}
+@media(max-width:520px){.extra-grid,.gallery{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<header class="top"><b>Las revoluciones industriales</b><div class="bar"><i id="prog"></i></div></header>
+<main id="deck"></main>
+<nav class="ctrl" aria-label="Navegación"><button id="prev" aria-label="Anterior">‹</button><div id="dots"></div><button id="next" aria-label="Siguiente">›</button></nav>
+
+<script>
+const PH=[["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg/1280px-Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/5/5a/Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Powerloom_Weaving_in_1835.jpg/1280px-Powerloom_Weaving_in_1835.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Powerloom_Weaving_in_1835.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/f/ff/Powerloom_Weaving_in_1835.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Maquina_vapor_Watt_ETSIIM.jpg/1280px-Maquina_vapor_Watt_ETSIIM.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Maquina_vapor_Watt_ETSIIM.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/9/9e/Maquina_vapor_Watt_ETSIIM.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Ford_assembly_line_-_1913.jpg/1280px-Ford_assembly_line_-_1913.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Ford_assembly_line_-_1913.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/2/29/Ford_assembly_line_-_1913.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Edison_and_phonograph_edit1.jpg/1280px-Edison_and_phonograph_edit1.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Edison_and_phonograph_edit1.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/0/03/Edison_and_phonograph_edit1.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Eniac.jpg/1280px-Eniac.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Eniac.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/4/4e/Eniac.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/ENIAC_Penn1.jpg/1280px-ENIAC_Penn1.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/ENIAC_Penn1.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/6/6c/ENIAC_Penn1.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/KUKA_Industrial_Robots_IR.jpg/1280px-KUKA_Industrial_Robots_IR.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/KUKA_Industrial_Robots_IR.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/5/5e/KUKA_Industrial_Robots_IR.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Industrial_robots.jpg/1280px-Industrial_robots.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Industrial_robots.jpg?width=1280", "https://upload.wikimedia.org/wikipedia/commons/b/b8/Industrial_robots.jpg"]];
+const gear=(x,y,r,cls)=>`<g class="spin ${cls||''}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--a)" stroke-width="${r*.4}" stroke-dasharray="${(Math.PI*2*r/20).toFixed(1)} ${(Math.PI*2*r/20).toFixed(1)}"/><circle cx="${x}" cy="${y}" r="${r*.8}" fill="#1b1411" stroke="var(--a)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.25}" fill="var(--b)"/></g>`;
+const S=[
+`<svg viewBox="0 0 400 360"><rect x="10" y="300" width="380" height="8" rx="4" fill="var(--b)" opacity=".5"/>
+<path d="M50 300V215l50-30v30l50-30v30l50-30v30l50-30v115z" fill="#2a1710" stroke="var(--a)" stroke-width="3"/>
+<rect x="268" y="95" width="32" height="205" fill="#2a1710" stroke="var(--a)" stroke-width="3"/><rect x="322" y="140" width="26" height="160" fill="#2a1710" stroke="var(--a)" stroke-width="3"/>
+<g fill="#cfc7c0"><circle class="puff" cx="284" cy="88" r="14"/><circle class="puff" style="animation-delay:1.1s" cx="284" cy="88" r="14"/><circle class="puff" style="animation-delay:2.2s" cx="284" cy="88" r="14"/><circle class="puff" style="animation-delay:.6s" cx="335" cy="133" r="11"/><circle class="puff" style="animation-delay:1.8s" cx="335" cy="133" r="11"/></g>
+<g fill="var(--b)"><rect x="75" y="245" width="22" height="30" rx="3"/><rect x="125" y="245" width="22" height="30" rx="3"/><rect x="175" y="245" width="22" height="30" rx="3"/><rect x="225" y="245" width="22" height="30" rx="3"/></g>
+${gear(95,115,34)}${gear(154,150,22,'rev')}
+<path d="M20 330h360" stroke="var(--a)" stroke-width="3" stroke-dasharray="14 10"/></svg>`,
+`<svg viewBox="0 0 400 360"><defs><radialGradient id="bg2"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="var(--a)" stop-opacity=".6"/><stop offset="1" stop-color="var(--a)" stop-opacity="0"/></radialGradient><clipPath id="cp2"><rect x="20" y="268" width="360" height="60"/></clipPath></defs>
+<circle class="glow" cx="200" cy="130" r="120" fill="url(#bg2)"/>
+<circle cx="200" cy="120" r="62" fill="#fff3a0" fill-opacity=".25" stroke="var(--a)" stroke-width="4"/>
+<path d="M172 120l14 28 14-34 14 34 14-28" fill="none" stroke="var(--a)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M176 176h48v22h-48z M180 198h40v14h-40z" fill="#16286b" stroke="var(--a)" stroke-width="3"/>
+<path class="flick" d="M318 40l-34 62h26l-18 52 52-72h-28l22-42z" fill="var(--b)"/><path class="flick" style="animation-delay:.7s" d="M62 60l-26 46h20l-14 40 40-56h-22l18-30z" fill="var(--a)"/>
+<rect x="20" y="268" width="360" height="60" rx="10" fill="#0d1a4a" stroke="var(--b)" stroke-width="3"/>
+<g clip-path="url(#cp2)"><g class="belt"><rect x="0" y="278" width="46" height="34" rx="5" fill="var(--a)"/><rect x="140" y="278" width="46" height="34" rx="5" fill="var(--b)"/><rect x="280" y="278" width="46" height="34" rx="5" fill="var(--a)"/></g></g>
+<g class="spin" style="transform-origin:40px 340px"><circle cx="40" cy="340" r="9" fill="var(--b)"/></g></svg>`,
+`<svg viewBox="0 0 400 360"><g fill="none" stroke="var(--a)" stroke-width="3" stroke-linecap="round"><path class="trace" d="M120 140H60V70H20"/><path class="trace" d="M120 200H40v60"/><path class="trace" style="animation-delay:.5s" d="M280 140h60V70h40"/><path class="trace" style="animation-delay:.9s" d="M280 200h80v70"/><path class="trace" d="M170 100V40H110"/><path class="trace" style="animation-delay:.3s" d="M230 260v60h60"/><path class="trace" style="animation-delay:.7s" d="M170 260v60H90"/></g>
+<rect x="120" y="100" width="160" height="160" rx="18" fill="#12122e" stroke="var(--a)" stroke-width="4"/><rect x="150" y="130" width="100" height="100" rx="10" fill="none" stroke="var(--b)" stroke-width="3"/>
+<g class="flick" fill="var(--a)"><circle cx="175" cy="155" r="5"/><circle cx="225" cy="155" r="5"/><circle cx="175" cy="205" r="5"/><circle cx="225" cy="205" r="5"/></g>
+<text x="200" y="189" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="var(--b)">CPU</text>
+<g fill="var(--b)"><circle class="node" cx="20" cy="70" r="6"/><circle class="node" style="animation-delay:.6s" cx="380" cy="70" r="6"/><circle class="node" style="animation-delay:1.2s" cx="40" cy="260" r="6"/><circle class="node" style="animation-delay:.3s" cx="360" cy="270" r="6"/><circle class="node" style="animation-delay:.9s" cx="110" cy="40" r="6"/><circle class="node" style="animation-delay:1.5s" cx="290" cy="320" r="6"/></g></svg>`,
+`<svg viewBox="0 0 400 360"><g stroke="var(--b)" stroke-width="2" opacity=".7"><path class="trace" d="M300 60L360 130 320 220 250 300M300 60L250 140M360 130L250 140"/></g>
+<g fill="var(--b)"><circle class="node" cx="300" cy="60" r="9"/><circle class="node" style="animation-delay:.5s" cx="360" cy="130" r="9"/><circle class="node" style="animation-delay:1s" cx="320" cy="220" r="9"/><circle class="node" style="animation-delay:1.5s" cx="250" cy="300" r="9"/><circle class="node" style="animation-delay:.8s" cx="250" cy="140" r="9"/></g>
+<rect x="50" y="290" width="200" height="20" rx="8" fill="#1d0b2c" stroke="var(--a)" stroke-width="3"/><rect x="110" y="262" width="80" height="30" rx="8" fill="#2c1040" stroke="var(--a)" stroke-width="3"/>
+<g class="arm1"><rect x="138" y="190" width="24" height="106" rx="12" fill="var(--a)"/><circle cx="150" cy="285" r="14" fill="#1d0b2c" stroke="var(--b)" stroke-width="4"/>
+<g class="arm2"><rect x="138" y="96" width="24" height="106" rx="12" fill="var(--b)"/><circle cx="150" cy="190" r="13" fill="#1d0b2c" stroke="var(--a)" stroke-width="4"/><path d="M134 100l-10-26M166 100l10-26" stroke="var(--a)" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="96" r="9" fill="var(--a)"/></g></g></svg>`];
+
+const R=[
+{n:'I',y1:1760,y2:1840,t:'Vapor, carbón y fábrica',a:'#ff8a3d',b:'#ffd08a',g1:'#1a0f0a',g2:'#3b1c0e',
+lead:'Nace en Gran Bretaña con la mecanización del textil. La máquina de vapor reemplaza la fuerza humana, animal e hidráulica y el trabajo pasa del taller y el campo a la fábrica.',
+cl:[['Lugar','Gran Bretaña y después Bélgica, Francia y EE. UU.'],['Energía','Carbón y vapor'],['Sectores','Textil, siderurgia, minería y transporte'],['Símbolo','La locomotora y la chimenea de fábrica']],
+inv:[['Lanzadera volante','1733','John Kay acelera el tejido y desequilibra al hilado, que no daba abasto.'],['Spinning jenny','1764','Hargreaves permite hilar varios hilos a la vez con una sola persona.'],['Máquina de vapor','1769','Watt mejora la máquina con un condensador separado y la hace rentable.'],['Telar mecánico','1785','Cartwright automatiza el tejido con una fuente de energía externa.'],['Locomotora','1825','Stephenson inaugura el primer ferrocarril público de vapor.']],
+imp:['Las ciudades crecen deprisa y aparece la clase obrera industrial.','Se extienden el trabajo infantil y las jornadas muy largas.','Surgen los primeros sindicatos y movimientos como el ludismo.']},
+{n:'II',y1:1870,y2:1914,t:'Electricidad, acero y producción en masa',a:'#ffd23f',b:'#5cc8ff',g1:'#070d24',g2:'#16286b',
+lead:'La electricidad y el petróleo toman el relevo del vapor. La ciencia guía a la industria y la fábrica se reorganiza para producir enormes volúmenes a bajo coste.',
+cl:[['Lugar','EE. UU., Alemania, Reino Unido y Japón'],['Energía','Electricidad y petróleo'],['Sectores','Acero, química, automóvil y telecomunicaciones'],['Símbolo','La cadena de montaje']],
+inv:[['Convertidor Bessemer','1856','Permite fabricar acero barato y en grandes cantidades.'],['Teléfono','1876','Bell patenta el teléfono y acorta las distancias.'],['Bombilla','1879','Edison perfecciona la lámpara incandescente y se electrifican ciudades.'],['Automóvil','1886','Benz patenta el primer automóvil con motor de combustión.'],['Cadena de montaje','1913','Ford reduce drásticamente el tiempo de fabricación del Modelo T.']],
+imp:['Aparecen las grandes corporaciones y la organización científica del trabajo.','Se consolida la sociedad de consumo y la urbanización.','El sindicalismo se fortalece y se regulan las condiciones laborales.']},
+{n:'III',y1:1950,y2:2000,t:'Electrónica, informática y automatización',a:'#3df5d0',b:'#a77bff',g1:'#06141c',g2:'#2a0f4d',
+lead:'Los semiconductores y los ordenadores permiten procesar información y automatizar tareas. Los robots entran en la fábrica y las redes conectan el planeta.',
+cl:[['Lugar','EE. UU., Japón, Europa y Asia oriental'],['Energía','Electricidad, nuclear y primeras renovables'],['Sectores','Electrónica, informática, telecomunicaciones y robótica'],['Símbolo','El microchip']],
+inv:[['ENIAC','1946','Uno de los primeros ordenadores electrónicos de propósito general.'],['Transistor','1947','Los Laboratorios Bell crean la base de toda la electrónica moderna.'],['Robot Unimate','1961','Primer robot industrial, instalado en una fábrica de General Motors.'],['Microprocesador','1971','Intel presenta el 4004 y el ordenador cabe en un chip.'],['World Wide Web','1989','Tim Berners-Lee propone la web en el CERN.']],
+imp:['Se automatiza buena parte de la producción en fábricas.','Crece el sector servicios y se acelera la globalización.','Nace la sociedad de la información.']},
+{n:'IV',y1:2011,y2:2026,t:'Datos, inteligencia artificial y conexión total',a:'#ff4fd8',b:'#7dff6b',g1:'#12041f',g2:'#04241c',
+lead:'En 2011 nace en Alemania el término Industria 4.0. Máquinas, productos y personas se conectan y generan datos que permiten decidir y producir de forma cada vez más autónoma.',
+cl:[['Lugar','Global, con liderazgo de Asia, Europa y EE. UU.'],['Energía','Transición hacia las renovables'],['Sectores','Fábricas inteligentes, logística, salud y servicios digitales'],['Símbolo','La red de sensores y la IA']],
+inv:[['Industria 4.0','2011','Término presentado en la feria de Hannover para la fábrica conectada.'],['Aprendizaje profundo','2012','Un avance en visión por ordenador impulsa la IA moderna.'],['Internet de las cosas','2010s','Millones de sensores y máquinas conectados a la red.'],['Impresión 3D','2010s','Fabricación aditiva de piezas personalizadas.'],['IA generativa','2022','Los modelos que crean texto e imágenes llegan al gran público.']],
+imp:['Producción personalizada, trazable y flexible.','Nuevos empleos y otros que desaparecen: crece la necesidad de formación continua.','Desafíos de ciberseguridad, brecha digital y ética de la IA.']}];
+
+const deck=document.getElementById('deck');
+const cover=`<section class="slide cover"><img class="photo" alt="">
+<span class="orb" style="width:340px;height:340px;background:#ff8a3d;left:-60px;top:10%"></span><span class="orb" style="width:380px;height:380px;background:#5cc8ff;right:-80px;bottom:5%;animation-delay:-5s"></span>
+<h1 class="rise" style="--i:0">Las revoluciones industriales</h1>
+<p class="rise" style="--i:1">Cuatro saltos tecnológicos que cambiaron cómo producimos, cómo vivimos y cómo nos organizamos. Recórrelos uno a uno.</p>
+<button class="go rise" style="--i:2" data-go="1">Comenzar el viaje</button>
+<div class="tl rise" style="--i:3">${R.map((r,i)=>`<button style="--c:${r.a}" data-go="${i+1}"><b>${r.n}</b><span>${r.y1} – ${r.y2>2020?'hoy':r.y2}<br>${r.t.split(',')[0].split(' y ')[0]}</span></button>`).join('')}</div></section>`;
+const rev=R.map((r,i)=>`<section class="slide" style="--a:${r.a};--b:${r.b};--g1:${r.g1};--g2:${r.g2}"><img class="photo" alt="">
+<div><span class="badge rise" style="--i:0">Revolución ${r.n}</span>
+<div class="years rise" style="--i:1"><span class="y1" data-v="${r.y1}">${r.y1}</span><i class="dash"></i><span>${r.y2>2020?'hoy':r.y2}</span></div>
+<h2 class="rise" style="--i:2">${r.t}</h2><p class="lead rise" style="--i:3">${r.lead}</p>
+<div class="tabs rise" style="--i:4" role="tablist"><button class="on" data-t="0">Claves</button><button data-t="1">Inventos</button><button data-t="2">Impacto</button></div>
+<div class="panels rise" style="--i:5">
+<div class="panel on"><div class="cards">${r.cl.map(c=>`<div><small>${c[0]}</small>${c[1]}</div>`).join('')}</div></div>
+<div class="panel"><div class="chips">${r.inv.map((v,k)=>`<button data-inv="${k}">${v[0]}<em>${v[1]}</em></button>`).join('')}</div><div class="info">Pulsa un invento para ver de qué se trata.</div></div>
+<div class="panel"><ul>${r.imp.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
+<div class="art rise" style="--i:3" aria-hidden="true">${S[i]}</div></section>`).join('');
+const rows=[['Periodo',r=>`${r.y1} – ${r.y2>2020?'hoy':r.y2}`],['Energía',r=>r.cl[1][1]],['Sectores',r=>r.cl[2][1]],['Símbolo',r=>r.cl[3][1]]];
+
+const extra = `
+<section class="slide extra">
+ <div>
+  <span class="badge rise" style="--i:0">Explora por etapas</span>
+  <h2 class="rise" style="--i:1">Un recorrido por los grandes cambios</h2>
+  <p class="lead rise" style="--i:2">Selecciona un año para descubrir qué tecnología estaba transformando la industria y cómo cambió la vida cotidiana.</p>
+  <div class="timeline rise" style="--i:3" id="yearline">
+   <button class="on" data-year="1769">1769</button><button data-year="1879">1879</button><button data-year="1913">1913</button><button data-year="1947">1947</button><button data-year="1971">1971</button><button data-year="1989">1989</button><button data-year="2011">2011</button><button data-year="2022">2022</button>
+  </div>
+  <div class="detail rise" style="--i:4" id="yeardetail"><b>1769 · Máquina de vapor de Watt</b><br>La mejora del condensador separado hizo más eficiente la máquina de vapor y facilitó su aplicación industrial.</div>
+  <div class="extra-grid rise" style="--i:5">
+   <div class="extra-card"><b>Antes</b><p>La producción dependía mucho del trabajo manual, la fuerza animal y las fuentes naturales de energía.</p></div>
+   <div class="extra-card"><b>Durante</b><p>Las nuevas máquinas cambiaron la velocidad, la escala y la organización del trabajo.</p></div>
+   <div class="extra-card"><b>Después</b><p>La industria se volvió cada vez más mecanizada, electrificada, automatizada y conectada.</p></div>
+  </div>
+ </div>
+</section>
+<section class="slide extra" style="--a:#ffb86b;--b:#ffe3a3;--g1:#201007;--g2:#42200e">
+ <div>
+  <span class="badge rise" style="--i:0">Impacto en la sociedad</span>
+  <h2 class="rise" style="--i:1">No solo cambiaron las máquinas</h2>
+  <p class="lead rise" style="--i:2">Cada revolución modificó el empleo, las ciudades, el transporte, la comunicación y la forma de consumir.</p>
+  <div class="extra-grid rise" style="--i:3">
+   <div class="extra-card"><b>Trabajo</b><p>Del taller artesanal a la fábrica, la cadena de montaje y los sistemas automatizados. También surgieron nuevos oficios y necesidades de formación.</p></div>
+   <div class="extra-card"><b>Ciudades</b><p>La industrialización impulsó la urbanización, nuevas infraestructuras y grandes cambios en la vida de la población.</p></div>
+   <div class="extra-card"><b>Transporte</b><p>Ferrocarril, automóvil, aviación y logística global hicieron posible mover personas y mercancías a mayor escala.</p></div>
+   <div class="extra-card"><b>Comunicación</b><p>Telégrafo, teléfono, radio, ordenadores e Internet redujeron el tiempo necesario para transmitir información.</p></div>
+   <div class="extra-card"><b>Medioambiente</b><p>El uso intensivo de carbón y petróleo aumentó la contaminación; hoy la eficiencia y la transición energética son retos centrales.</p></div>
+   <div class="extra-card"><b>Desigualdad</b><p>Los beneficios no se repartieron por igual. La tecnología puede crear oportunidades, pero también brechas y desplazamientos laborales.</p></div>
+  </div>
+ </div>
+</section>
+<section class="slide extra" style="--a:#7de3ff;--b:#a7f3d0;--g1:#061a24;--g2:#103c4a">
+ <div>
+  <span class="badge rise" style="--i:0">Fotografías históricas</span>
+  <h2 class="rise" style="--i:1">La transformación, en imágenes</h2>
+  <p class="lead rise" style="--i:2">Imágenes documentales alojadas en Wikimedia Commons. Abre el enlace para consultar la ficha y la licencia de cada archivo.</p>
+  <div class="gallery rise" style="--i:3">
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg" alt="Coalbrookdale de noche"><figcaption><b>Primera revolución</b><br>Coalbrookdale de noche · <a href="https://commons.wikimedia.org/wiki/File:Philip_James_de_Loutherbourg_-_Coalbrookdale_by_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/29/Ford_assembly_line_-_1913.jpg" alt="Cadena de montaje Ford"><figcaption><b>Segunda revolución</b><br>Cadena de montaje Ford · <a href="https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Eniac.jpg" alt="Ordenador ENIAC"><figcaption><b>Tercera revolución</b><br>Ordenador ENIAC · <a href="https://commons.wikimedia.org/wiki/File:Eniac.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/KUKA_Industrial_Robots_IR.jpg" alt="Robots industriales"><figcaption><b>Cuarta revolución</b><br>Robots industriales · <a href="https://commons.wikimedia.org/wiki/File:KUKA_Industrial_Robots_IR.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Maquina_vapor_Watt_ETSIIM.jpg" alt="Máquina de vapor"><figcaption><b>Energía de vapor</b><br>Máquina de vapor de Watt · <a href="https://commons.wikimedia.org/wiki/File:Maquina_vapor_Watt_ETSIIM.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+   <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Edison_and_phonograph_edit1.jpg" alt="Edison y fonógrafo"><figcaption><b>Electricidad y comunicación</b><br>Edison y fonógrafo · <a href="https://commons.wikimedia.org/wiki/File:Edison_and_phonograph_edit1.jpg" target="_blank" rel="noopener">Ver fuente</a></figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="slide extra" style="--a:#9dff8d;--b:#74d9ff;--g1:#071a16;--g2:#102f37">
+ <div>
+  <span class="badge rise" style="--i:0">Comparativa visual</span>
+  <h2 class="rise" style="--i:1">De la fuerza del vapor a los datos</h2>
+  <p class="lead rise" style="--i:2">Una comparación cualitativa de cómo cambia el elemento dominante en cada etapa. Las barras representan una escala explicativa, no mediciones estadísticas.</p>
+  <div class="compare-bars rise" style="--i:3">
+   <div class="barline"><b>Energía</b><div class="track"><div class="fill" style="--w:95%"></div></div><span>Carbón → mix</span></div>
+   <div class="barline"><b>Producción</b><div class="track"><div class="fill" style="--w:100%"></div></div><span>Manual → masa</span></div>
+   <div class="barline"><b>Control</b><div class="track"><div class="fill" style="--w:88%"></div></div><span>Humano → digital</span></div>
+   <div class="barline"><b>Conexión</b><div class="track"><div class="fill" style="--w:100%"></div></div><span>Local → global</span></div>
+  </div>
+  <div class="extra-grid rise" style="--i:4">
+   <div class="extra-card"><b>1.0 · Mecanizar</b><p>Máquinas de vapor y energía hidráulica.</p></div>
+   <div class="extra-card"><b>2.0 · Electrificar</b><p>Electricidad, acero y producción en serie.</p></div>
+   <div class="extra-card"><b>3.0 · Automatizar</b><p>Electrónica, ordenadores y robots.</p></div>
+   <div class="extra-card"><b>4.0 · Conectar</b><p>Datos, sensores, IA y sistemas inteligentes.</p></div>
+  </div>
+ </div>
+</section>
+<section class="slide extra" style="--a:#d5a7ff;--b:#80e6ff;--g1:#100b20;--g2:#1b3151">
+ <div>
+  <span class="badge rise" style="--i:0">Para ampliar</span>
+  <h2 class="rise" style="--i:1">Preguntas frecuentes y fuentes</h2>
+  <div class="rise" style="--i:2">
+   <details><summary>¿Por qué las fechas cambian según el libro?</summary><p>Las revoluciones industriales son procesos largos y no comenzaron el mismo año en todos los países. Por eso las fechas son aproximadas y pueden variar según el criterio histórico.</p></details>
+   <details><summary>¿La cuarta revolución industrial ya ha terminado?</summary><p>No. Se considera un proceso en desarrollo. La inteligencia artificial, la robótica, el Internet de las cosas y el análisis de datos siguen evolucionando.</p></details>
+   <details><summary>¿Existe una quinta revolución industrial?</summary><p>Se habla de Industria 5.0 en algunos ámbitos, especialmente en la Unión Europea, con énfasis en la sostenibilidad, la resiliencia y el papel de las personas. No sustituye de forma universal a la clasificación de cuatro revoluciones.</p></details>
+  </div>
+  <div class="sources rise" style="--i:3">
+   <a href="https://educativo.ign.es/atlas-didactico/actividades-industriales-eso/evolucin_histrica.html" target="_blank" rel="noopener">Instituto Geográfico Nacional · Evolución histórica de la industria</a>
+   <a href="https://www.imeche.org/about-us/imeche-engineering-history/mechanical-engineering-history" target="_blank" rel="noopener">Institution of Mechanical Engineers · Historia de la ingeniería mecánica</a>
+   <a href="https://www.w3.org/about/history/" target="_blank" rel="noopener">W3C · Historia de la World Wide Web</a>
+   <a href="https://www.pbs.org/wgbh/aso/databank/tech.html" target="_blank" rel="noopener">PBS · Cronología de tecnología e inventos</a>
+   <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons · Fotografías y licencias</a>
+  </div>
+ </div>
+</section>
+`;
+
+const cmp=`<section class="slide cmp"><div><h2 class="rise" style="--i:0">Comparativa</h2>
+<div class="pick rise" style="--i:1">${R.map((r,i)=>`<button style="--c:${r.a}" data-col="${i+1}" aria-pressed="false">Revolución ${r.n}</button>`).join('')}</div>
+<div class="tw rise" style="--i:2"><table><thead><tr><th></th>${R.map((r,i)=>`<th style="--hc:${r.a}" data-c="${i+1}">${r.n}</th>`).join('')}</tr></thead><tbody>
+${rows.map(x=>`<tr><th>${x[0]}</th>${R.map((r,i)=>`<td style="--hc:${r.a}" data-c="${i+1}">${x[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<button class="again rise" style="--i:3" data-go="0">Volver al inicio</button></div></section>`;
+deck.innerHTML=cover+rev+extra+cmp;
+const sl=[...deck.children],N=sl.length,dots=document.getElementById('dots'),prog=document.getElementById('prog');
+const lbl=['Inicio','I','II','III','IV','Cronología','Impacto','Galería','Comparativa visual','Fuentes','Comparativa'];
+dots.innerHTML=sl.map((_,i)=>`<button aria-label="${lbl[i]}" title="${lbl[i]}" data-go="${i}"></button>`).join('');
+let cur=-1;
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;cur=n;
+ sl.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('past',i<n)});
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
+ const s=sl[n],cs=getComputedStyle(s);document.documentElement.style.setProperty('--a',cs.getPropertyValue('--a')||'#ff8a3d');document.documentElement.style.setProperty('--b',cs.getPropertyValue('--b'));
+ prog.style.width=(n/(N-1)*100)+'%';
+ document.getElementById('prev').disabled=n===0;document.getElementById('next').disabled=n===N-1;
+ const y=s.querySelector('.y1');if(y){const v=+y.dataset.v,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100);y.textContent=Math.round(v-60*(1-k)*(1-k));if(k<1)requestAnimationFrame(f)})(t0)}
+ history.replaceState(null,'','#'+n)}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);
+ const t=e.target.closest('.tabs button');if(t){const s=t.closest('.slide');s.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===t));s.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==t.dataset.t));return}
+ const c=e.target.closest('[data-inv]');if(c){const s=c.closest('.slide'),r=R[sl.indexOf(s)-1],v=r.inv[c.dataset.inv];s.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b===c));const f=s.querySelector('.info');f.innerHTML=`<b>${v[0]} (${v[1]})</b><br>${v[2]}`;return}
+ const yr=e.target.closest('[data-year]');if(yr){const data={
+ '1769':['Máquina de vapor de Watt','James Watt patenta la mejora del condensador separado, que aumenta la eficiencia de la máquina de vapor.'],
+ '1879':['Lámpara incandescente','La mejora de las lámparas eléctricas impulsa la expansión de la iluminación eléctrica.'],
+ '1913':['Cadena de montaje móvil','Ford aplica la línea de montaje móvil a la fabricación del Modelo T, acelerando la producción en serie.'],
+ '1947':['Transistor','Bell Labs desarrolla el transistor, una pieza clave para la electrónica moderna.'],
+ '1971':['Microprocesador Intel 4004','Un procesador completo en un chip impulsa la miniaturización de la informática.'],
+ '1989':['Propuesta de la World Wide Web','Tim Berners-Lee propone la World Wide Web en el CERN.'],
+ '2011':['Industria 4.0','El término se presenta públicamente en Alemania para describir la fábrica conectada e inteligente.'],
+ '2022':['IA generativa al gran público','Los modelos generativos se popularizan y amplían el uso cotidiano de la inteligencia artificial.']
+ };const v=data[yr.dataset.year];document.querySelectorAll('[data-year]').forEach(b=>b.classList.toggle('on',b===yr));document.getElementById('yeardetail').innerHTML='<b>'+yr.dataset.year+' · '+v[0]+'</b><br>'+v[1];return}
+  const p=e.target.closest('[data-col]');if(p){const on=p.getAttribute('aria-pressed')!=='true';document.querySelectorAll('[data-col]').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('hl',on&&x.dataset.c===p.dataset.col));if(on){p.classList.add('on');p.setAttribute('aria-pressed','true')}}});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(cur+(d<0?1:-1));x0=null});
+let lock=0;addEventListener('wheel',e=>{if(e.target.closest('.tw, details, .gallery')||Date.now()<lock||Math.abs(e.deltaY)<30)return;lock=Date.now()+1000;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+// Fotos de fondo (si no cargan, queda la ilustración animada)
+sl.forEach((s,i)=>{const im=s.querySelector('.photo'),L=PH[i];if(!im||!L)return;let k=0;im.addEventListener('load',()=>im.classList.add('ok'));im.referrerPolicy='no-referrer';const nx=()=>{if(k<L.length)im.src=L[k++]};im.addEventListener('error',nx);nx()});
+go(Math.min(N-1,Math.max(0,parseInt(location.hash.slice(1))||0)));
+</script>
+</body>
+</html>
